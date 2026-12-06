@@ -1,34 +1,130 @@
-.app {
-  background: #209cee;
-  padding: 30px;
-  height: 100vh;
+/* Centered page column */
+.vc-container {
+  max-width: 640px;
+  margin: 3rem auto;
+  padding: 0 1rem;
 }
 
-.todo-list {
-  background: #e8e8e8;
-  border-radius: 4px;
-  padding: 5px;
-  max-width: 400px;
+/* Glassy card. The gradient top bar is a background layer, not border-image,
+   because border-image disables border-radius. */
+.vc-panel {
+  padding: 1.5rem 1.25rem 1.25rem;
+  background:
+    linear-gradient(
+        90deg,
+        var(--magenta),
+        var(--coral-pink),
+        var(--orange),
+        var(--warm-yellow)
+      )
+      top / 100% 4px no-repeat,
+    rgba(59, 20, 107, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1rem;
+  box-shadow: 0 20px 50px rgba(30, 5, 60, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
-.todo {
-  background: #fff;
-  box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.15);
-  padding: 3px 10px;
-  font-size: 12px;
-  margin-bottom: 6px;
-  border-radius: 3px;
+/* List row with an accent bar and a hover lift */
+.vc-item {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: rgba(59, 20, 107, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 4px solid var(--magenta);
+  border-radius: 0.75rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
 }
 
-.input {
-  width: 100%;
-  box-sizing: border-box;
-  border: 0;
-  border-radius: 4px;
-  box-shadow: none;
-  padding: 1rem;
-  height: 2.25em;
+.vc-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--coral-pink);
+}
+
+.vc-item.is-active {
+  border-left-color: var(--warm-yellow);
+}
+
+.vc-item-title {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.vc-item.is-active .vc-item-title {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Destructive action: coral outline button, fills on hover */
+.btn-danger-ghost {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 0.5rem;
+  color: var(--coral-pink);
+  background: transparent;
+  border: 2px solid var(--coral-pink);
+}
+
+.btn-danger-ghost:hover,
+.btn-danger-ghost:focus {
+  color: var(--deep-violet);
+  background: var(--coral-pink);
+  border-color: var(--coral-pink);
+  box-shadow: 0 0 0 0.2rem rgba(243, 106, 120, 0.4);
+}
+
+/* Filled yellow variant of .btn-clear for a "done" or active state */
+.btn-clear.is-active {
+  color: var(--deep-violet);
+  background: var(--warm-yellow);
+}
+
+.todo-form {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.todo-form .app-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+}
+
+.todo-form .btn,
+.vc-item .btn {
+  min-height: 2.75rem;
+}
+
+@media (max-width: 576px) {
+  .vc-container {
+    margin: 1.5rem auto;
+  }
+
+  .vc-item {
+    flex-wrap: wrap;
+  }
+
+  .vc-item-title {
+    flex-basis: 100%;
+  }
+
+  .vc-item .btn {
+    flex: 1;
+  }
+
+  .app-title {
+    font-size: 2.75rem;
+  }
 }
